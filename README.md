@@ -3,6 +3,13 @@
 ## Lab_11 Multiprocessing
 mandel.c has been modified to use a specified number of processors to generate 50 images. The amount of processors is chosen by adding -n `<num_processors>` when calling the program in a terminal with the default being 1 processor if it is not specified. When the program is called for whatever number of processors is chosen that many children processes are created and they each are creating an image, one parent waits until 1 of the children finishes and then creates a new child to create the next image.
 
-![alt text](CPE2600multprocgraph-1.png)
+![alt text](CPE2600multprocgraph.png)
 
 The graph shows that with a smaller amount of processors doubling the number of processor cuts the time to generate 50 images almost in half. However, there are a limited amount of processors on a computer and even though 50 processors can be entered as an argument there are only 14 processors on the computer used for testing. This causes the time it takes to generate 50 images to remain almost constant for any value above 12 chosen for the number of processors
+
+## Lab_12 Multithreading
+mandel.c has been modified again to use a specified number of threads to generate 50 images. Multiprocessing is still supported. The amount of threads is chosen by adding -t `<num_threads>` when calling the program in a terminal with the default being 1 thread if it is not specified. When the program is called for whatever number of threads is chosen the image is split into that many horizontal segments, so if 4 threads are chosen then the image is split into 4 horizontal segments. Then each thread is responsible for computing that section of the image. This is done in every process for however many processes are chosen in the program.
+
+![alt text](CPE2600multthreadgraph.png)
+
+The graph above shows the time it takes to generate 50 images with a different amount of threads for a different amount of processors. Multiprocessing seems to impact runtime quite a bit more with the time decreasing more switching the amount of processors from 1-16 compared to the amount that time changes by changing the amount of threads. I think this is because even though multithreading allows images to be generated faster the way I have implemented it multithreading doesn't match the speed of generating multiple images at the same time. There isn't a specific "sweet spot" with the best run time. The trends on the graph show that having a higher number of processors has more impact than a higher number of threads, but a high number of threads (12 or higher) gives the program a similar runtime whether you have 2 or 12 processors. The absolute lowest time recorded was 8 processors with 20 threads at 7.96 seconds, however running the program multiple times with the same arguments would have the time flucuate about 1 second. So anywhere from 2-12 processors and 12-20 threads allow for optimal runtime
