@@ -137,7 +137,9 @@ int main( int argc, char *argv[] )
 			//into 4 rows and each thread computes a row
 			for(int j = 0; j < num_thread; j++)
 			{
+				//this is the height of a segment of the image that each thread will compute
 				int seg_height = image_height / num_thread;
+				//initialize arguments for thread
 				comp_args *args = malloc(sizeof(comp_args));
 				args->img = img;
 				args->xmin = xcenter - xscale/2;
@@ -227,6 +229,8 @@ void compute_image(void *arg)
 	comp_args *args = (comp_args*)arg;
 	int i,j;
 
+	//start_row and end_row are used to split the image into rows 
+	//for each thread to compute
 	int start_row = args->start_row;
 	int end_row = args->end_row;
 
